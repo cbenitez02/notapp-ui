@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { EmailVerificationService } from '../../services/email-verification.service';
 
 @Component({
   selector: 'app-email-verification',
@@ -8,8 +9,19 @@ import { Router } from '@angular/router';
 })
 export class EmailVerificationPage {
   private readonly router = inject(Router);
-  // private readonly emailVerificationService = inject();
-  public email = 'usuario@ejemplo.com';
+  private readonly emailVerificationService = inject(EmailVerificationService);
+
+  protected readonly email = this.emailVerificationService.email;
+  protected hasEmail = this.emailVerificationService.hasEmail;
+  protected maskedEmail = this.emailVerificationService.maskedEmail;
+
+  constructor() {
+    // effect(() => {
+    //   if (!this.hasEmail()) {
+    //     this.router.navigate(['/login']);
+    //   }
+    // });
+  }
 
   resendVerificationEmail() {
     // Lógica para reenviar el correo de verificación
@@ -17,7 +29,7 @@ export class EmailVerificationPage {
   }
 
   goToLogin() {
-    // Lógica para redirigir al usuario a la página de inicio de sesión
-    console.log('Redirigiendo a la página de inicio de sesión...');
+    this.emailVerificationService.clearEmail();
+    this.router.navigate(['/login']);
   }
 }

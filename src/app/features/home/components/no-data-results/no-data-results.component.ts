@@ -29,6 +29,7 @@ export class NoDataResultsComponent {
     this.router
       .navigate([Routes.NEW_ROUTINE], {
         state: { scrollToTop: true },
+        queryParams: { returnUrl: this.router.url },
       })
       .then(() => {
         // Triple-check scroll reset después de navegación

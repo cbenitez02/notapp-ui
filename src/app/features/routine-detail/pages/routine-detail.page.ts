@@ -1,4 +1,5 @@
-import { Component, inject, OnInit, signal, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, computed, inject, OnInit, signal, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { Routes } from '../../../core/constants/routes.constant';
 import {
@@ -10,6 +11,7 @@ import { RoutineTaskStatus } from '../../../core/interfaces/task.interface';
 import { AlarmService } from '../../../core/services/alarm.service';
 import { RoutinesService } from '../../../core/services/routines.service';
 import { CurrentTaskComponent } from '../components/current-task/current-task.component';
+import { NoRoutinesMessageComponent } from '../components/no-routines-message/no-routines-message.component';
 import { RoutineHeaderComponent } from '../components/routine-header/routine-header.component';
 import { RoutineListComponent } from '../components/routine-list/routine-list.component';
 import { TaskListComponent } from '../components/task-list/task-list.component';
@@ -20,11 +22,13 @@ import { TasksCounterComponent } from '../components/tasks-counter/tasks-counter
   templateUrl: './routine-detail.page.html',
   styleUrls: ['./routine-detail.page.css'],
   imports: [
+    CommonModule,
     RoutineHeaderComponent,
     CurrentTaskComponent,
     TasksCounterComponent,
     TaskListComponent,
     RoutineListComponent,
+    NoRoutinesMessageComponent,
   ],
 })
 export class RoutineDetailPage implements OnInit {
@@ -39,6 +43,11 @@ export class RoutineDetailPage implements OnInit {
   public nextTask = signal<RoutineTaskResponseDto | null>(null);
   public stats = signal<RoutinesStatsResponse | null>(null);
   public activeRoutines = signal<RoutineResponse[]>([]);
+
+  // Computed signal para verificar si el usuario tiene rutinas activas
+  public hasRoutines = computed(() => {
+    return this.activeRoutines().length > 0;
+  });
 
   ngOnInit(): void {
     this.routineService.getTaskForToday().subscribe((tasksForToday) => {
@@ -128,6 +137,12 @@ export class RoutineDetailPage implements OnInit {
 
   public onBack(): void {
     this.router.navigate([Routes.HOME]);
+  }
+
+  public goToNewRoutine(): void {
+    this.router.navigate([Routes.NEW_ROUTINE], {
+      queryParams: { returnUrl: this.router.url },
+    });
   }
 
   public onCompleteTask(task: RoutineTaskResponseDto): void {

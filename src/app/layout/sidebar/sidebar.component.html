@@ -1,14 +1,29 @@
 <div class="sidebar">
-  @for (item of items; track $index) {
-    <div [class]="currentRoute() === item.route ? 'item active' : 'item'">
+  <div class="navigation-items">
+    @for (item of items; track $index) {
+      <div [class]="currentRoute() === item.route ? 'item active' : 'item'">
+        <img
+          [src]="getIcon()(item)"
+          [alt]="item.tooltipText"
+          [class]="$index === 0 ? 'icon first-icon' : 'icon'"
+          (mouseenter)="onMouseEnter(item)"
+          (mouseleave)="onMouseLeave(item)"
+          (click)="onItemClick(item)"
+        />
+      </div>
+    }
+  </div>
+
+  <div class="action-items">
+    <div class="item">
       <img
-        [src]="getIcon()(item)"
-        [alt]="item.tooltipText"
-        [class]="$index === 0 ? 'icon first-icon' : 'icon'"
-        (mouseenter)="onMouseEnter(item)"
-        (mouseleave)="onMouseLeave(item)"
-        (click)="onItemClick(item)"
+        [src]="getIcon()(logoutItem)"
+        [alt]="logoutItem.tooltipText"
+        class="icon"
+        (mouseenter)="onMouseEnter(logoutItem)"
+        (mouseleave)="onMouseLeave(logoutItem)"
+        (click)="onItemClick(logoutItem)"
       />
     </div>
-  }
+  </div>
 </div>

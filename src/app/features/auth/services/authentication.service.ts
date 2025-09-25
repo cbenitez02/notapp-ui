@@ -4,12 +4,17 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { BaseRequestService } from '../../../core/services/base-request.service';
 import {
+  EmailVerificationResponse,
+  ForgotPasswordBody,
+  ForgotPasswordResponse,
   LoginBody,
   LoginResponse,
   LogoutResponse,
   RefreshTokenResponse,
   RegisterBody,
   RegisterResponse,
+  ResetPasswordBody,
+  ResetPasswordResponse,
 } from '../interfaces/auth.interface';
 
 @Injectable({
@@ -54,6 +59,62 @@ export class AuthenticationService extends BaseRequestService {
       credentials: 'include',
     });
     return this.post<RefreshTokenResponse>(`${this.baseUrl}/refresh`, {}, headers);
+  }
+
+  public verifyEmail(token: string): Observable<EmailVerificationResponse> {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+    });
+    const body = { token };
+    // Verificar email con token
+    return this.post<EmailVerificationResponse>(`${environment.apiUrl}/emailverification/verify`, body, headers);
+  }
+
+  public createEmailVerification(
+    userId: string,
+    expiresInMinutes?: number,
+  ): Observable<{ success: boolean; message: string }> {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+    });
+    const body: { userId: string; expiresInMinutes?: number } = { userId };
+    if (expiresInMinutes) {
+      body.expiresInMinutes = expiresInMinutes;
+    }
+    // Crear token de verificación de email
+    return this.post<{ success: boolean; message: string }>(
+      `${environment.apiUrl}/emailverification/create`,
+      body,
+      headers,
+    );
+  }
+
+  public resendEmailVerification(userId: string): Observable<{ success: boolean; message: string }> {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+    });
+    // Reenviar email de verificación
+    return this.post<{ success: boolean; message: string }>(
+      `${environment.apiUrl}/emailverification/resend/${userId}`,
+      {},
+      headers,
+    );
+  }
+
+  public forgotPassword(body: ForgotPasswordBody): Observable<ForgotPasswordResponse> {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+    });
+    // Endpoint para solicitar restablecimiento de contraseña
+    return this.post<ForgotPasswordResponse>(`${environment.apiUrl}/passwordreset/request`, body, headers);
+  }
+
+  public resetPassword(body: ResetPasswordBody): Observable<ResetPasswordResponse> {
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+    });
+    // Endpoint para resetear contraseña con token
+    return this.post<ResetPasswordResponse>(`${environment.apiUrl}/passwordreset/reset`, body, headers);
   }
 
   public setToken(token: string): void {

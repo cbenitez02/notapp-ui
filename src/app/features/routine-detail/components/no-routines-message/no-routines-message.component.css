@@ -1,0 +1,190 @@
+/* Estilos para el mensaje de no rutinas */
+.no-routines-container {
+  width: 100%;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+.no-routines-content {
+  text-align: center;
+  max-width: 480px;
+  width: 100%;
+  background: var(--bg-main);
+  border-radius: 24px;
+  padding: 48px 32px;
+  padding-top: 50px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.icon-container {
+  margin-bottom: 32px;
+  position: relative;
+  animation: fadeInUp 0.4s ease-out 0.15s both;
+}
+
+.icon-container::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, var(--color-primary-bg) 0%, rgba(38, 132, 255, 0.1) 100%);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.icon-calendar {
+  color: var(--color-primary);
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 2px 4px rgba(0, 82, 204, 0.2));
+}
+
+.no-routines-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  animation: fadeInUp 0.4s ease-out 0.2s both;
+}
+
+.no-routines-description {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+  line-height: 1.6;
+  font-weight: 400;
+  animation: fadeInUp 0.4s ease-out 0.2s both;
+}
+
+.create-routine-btn {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  padding: 16px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 82, 204, 0.3);
+  position: relative;
+  overflow: hidden;
+  min-width: 200px;
+  justify-content: center;
+  animation: fadeInUp 0.4s ease-out 0.3s both;
+}
+
+.create-routine-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.3s;
+}
+
+.create-routine-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 82, 204, 0.4);
+}
+
+.create-routine-btn:hover::before {
+  left: 100%;
+}
+
+.create-routine-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 82, 204, 0.3);
+}
+
+.back-btn {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  animation: fadeInUp 0.4s ease-out 0.4s both;
+}
+
+.back-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--color-primary);
+  background: var(--color-primary-bg);
+  transform: translateY(-1px);
+}
+
+.btn-icon {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s ease;
+}
+
+.create-routine-btn:hover .btn-icon {
+  transform: scale(1.1);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .no-routines-container {
+    padding: 24px 16px;
+    min-height: 70vh;
+  }
+
+  .no-routines-content {
+    padding: 36px 24px;
+    border-radius: 20px;
+  }
+
+  .no-routines-title {
+    font-size: 28px;
+  }
+
+  .no-routines-description {
+    font-size: 16px;
+  }
+
+  .icon-container::before {
+    width: 100px;
+    height: 100px;
+  }
+
+  .icon-calendar {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

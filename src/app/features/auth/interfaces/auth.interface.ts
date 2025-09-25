@@ -50,3 +50,32 @@ export interface GetUserProfileResponse {
     role: 'buyer' | 'seller' | 'both' | 'admin';
   };
 }
+
+export interface EmailVerificationResponse {
+  success: boolean;
+  message: string;
+  data?: {
+    user: User;
+    accessToken: string;
+    refreshToken: string;
+  };
+}
+
+export interface ForgotPasswordBody {
+  email: string;
+}
+
+export interface ForgotPasswordResponse {
+  success: boolean;
+  message: string;
+}
+
+export interface ResetPasswordBody {
+  token: string;
+  newPassword: string;
+}
+
+export interface ResetPasswordResponse {
+  success: boolean;
+  message: string;
+}

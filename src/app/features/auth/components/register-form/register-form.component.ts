@@ -84,6 +84,8 @@ export class RegisterFormComponent {
   public onSubmit(): void {
     if (!this.registerForm.valid) {
       this.markFormGroupTouched();
+    } else {
+      this.registerSubmit.emit(this.registerForm.value as RegisterBody);
     }
   }
 

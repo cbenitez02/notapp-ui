@@ -47,6 +47,12 @@ export class HomePage implements OnDestroy {
   public routinesStats = signal<RoutinesStatsResponse | null>(null);
   public dailyTasks = signal<DailyTaskResponseResponse | null>(null);
 
+  // Computed signal para verificar si el usuario tiene rutinas
+  public hasRoutines = computed(() => {
+    const stats = this.routinesStats();
+    return stats && stats.weeklyStats.activeRoutines > 0;
+  });
+
   constructor() {
     // Effect que se ejecuta cuando cambia el usuario autenticado
     effect(() => {

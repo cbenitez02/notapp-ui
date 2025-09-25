@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Routes } from '../../../../core/constants/routes.constant';
+import { UserService } from '../../../../core/services/user.service';
 import { RegisterFormComponent } from '../../components/register-form/register-form.component';
 import { RegisterBody } from '../../interfaces/auth.interface';
 import { AuthenticationService } from '../../services/authentication.service';
@@ -13,21 +14,16 @@ import { AuthenticationService } from '../../services/authentication.service';
 })
 export class RegisterPage {
   private readonly authService = inject(AuthenticationService);
+  private readonly userService = inject(UserService);
   private readonly router = inject(Router);
   public onRegisterSubmit(registerData: RegisterBody): void {
-    this.authService.register(registerData).subscribe({
-      next: (response) => {
-        console.log('Register successful:', response);
-
-        // Guardar tokens - el guard se encargará de verificar si el email está verificado
-        this.authService.setToken(response.data.accessToken);
-        this.authService.setRefreshToken(response.data.refreshToken);
-
+    this.userService.createUser(registerData).subscribe({
+      next: (userResponse) => {
+        console.log('User created successfully:', userResponse);
         this.router.navigate([Routes.EMAIL_VERIFICATION]);
       },
       error: (error) => {
-        // Manejar el error
-        console.error('Error during registration:', error);
+        console.error('Error creating user:', error);
       },
     });
   }

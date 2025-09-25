@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, computed, inject, output } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { Routes } from '../../../../core/constants/routes.constant';
 import { LoginBody } from '../../interfaces/auth.interface';
 
 @Component({
@@ -69,6 +70,10 @@ export class LoginFormComponent {
   }
 
   public goToRegister(): void {
-    this.router.navigate(['/register']);
+    this.router.navigate([Routes.REGISTER]);
+  }
+
+  public goToForgotPassword(): void {
+    this.router.navigate([Routes.FORGOT_PASSWORD]);
   }
 }

@@ -1,3 +1,4 @@
+@if (hasRoutines()) {
 <div class="routine-detail-container">
   <app-routine-header></app-routine-header>
 
@@ -15,3 +16,9 @@
 
   <app-task-list [tasks]="allTasks()" (taskUpdated)="onTaskUpdated($event)"></app-task-list>
 </div>
+} @else {
+<app-no-routines-message
+  (primaryButtonClick)="goToNewRoutine()"
+  (secondaryButtonClick)="onBack()"
+></app-no-routines-message>
+}

@@ -2,6 +2,7 @@ import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { Routes } from '../../../core/constants/routes.constant';
 import { AuthenticationService } from '../services/authentication.service';
+import { EmailVerificationService } from '../services/email-verification.service';
 
 // Guard genérico: permite parametrizar si se requiere estar autenticado o no
 export function createAuthGuard(requireAuth: boolean, redirectTo: string): CanActivateFn {
@@ -50,3 +51,20 @@ export function createFullAuthGuard(): CanActivateFn {
 export const authGuard: CanActivateFn = createAuthGuard(true, Routes.LOGIN);
 export const guestGuard: CanActivateFn = createAuthGuard(false, Routes.HOME);
 export const verifiedUserGuard: CanActivateFn = createFullAuthGuard();
+
+// Guard específico para email verification - permite acceso sin token válido
+export const emailVerificationGuard: CanActivateFn = () => {
+  const emailVerificationService = inject(EmailVerificationService);
+  const router = inject(Router);
+
+  // Verificar si hay un email almacenado para verificación
+  const hasEmail = emailVerificationService.hasEmail();
+
+  if (!hasEmail) {
+    // Si no hay email, redirigir al login
+    router.navigate([Routes.LOGIN]);
+    return false;
+  }
+
+  return true;
+};
