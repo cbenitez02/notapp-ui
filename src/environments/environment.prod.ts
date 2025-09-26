@@ -8,4 +8,7 @@ export const environment = {
   frontendUrl: 'https://notapp-dev.com',
   appName: 'NotApp',
   appVersion: '1.0.0',
+  // Google Calendar Integration
+  googleCalendarApiUrl: 'https://api.notapp-dev.com/api/google-calendar',
+  googleClientId: '', // Se debe configurar con tu Client ID de Google
 };

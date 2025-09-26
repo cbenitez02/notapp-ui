@@ -30,6 +30,13 @@ export class CurrentTaskComponent {
     return timeLocal;
   }
 
+  public getCurrentTime(): string {
+    const now = new Date();
+    const hours = now.getHours().toString().padStart(2, '0');
+    const minutes = now.getMinutes().toString().padStart(2, '0');
+    return `${hours}:${minutes}`;
+  }
+
   public onCompleteTask(): void {
     const task = this.currentTask();
     if (task && !this.isCompleting() && !this.isSkipping()) {

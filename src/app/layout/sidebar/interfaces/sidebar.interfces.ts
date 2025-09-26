@@ -18,8 +18,8 @@ export const SIDEBAR_ITEMS: SidebarItem[] = [
   },
   {
     id: 2,
-    icon: 'assets/icons/icon-calendar.svg',
-    iconActive: 'assets/icons/icon-calendar-active.svg',
+    icon: 'assets/icons/icon-detail.svg',
+    iconActive: 'assets/icons/icon-detail-active.svg',
     tooltipText: 'Settings',
     route: '/routine-detail',
     type: 'navigation',

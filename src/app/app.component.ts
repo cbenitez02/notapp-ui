@@ -30,16 +30,21 @@ export class AppComponent implements OnInit {
 
     // Re-verificar en ngOnInit para asegurar que el estado sea correcto
     const currentPath = window.location.pathname;
-    this.showNavigation = this.shouldShowNavigation(currentPath);
+    if (this.authService.isAuthenticated()) {
+      this.showNavigation = true;
+    } else {
+      this.showNavigation = this.shouldShowNavigation(currentPath);
+    }
 
     // Escucha los cambios de navegación
     this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((event: NavigationEnd) => {
       this.updateNavigationVisibility(event.url);
     });
 
-    // Escucha el inicio de navegaciones para ocultar inmediatamente si es hacia auth
+    // Escuchar navegaciones para identificar redirecciones no deseadas
     this.router.events.pipe(filter((event) => event instanceof NavigationStart)).subscribe((event: NavigationStart) => {
-      if (this.isAuthRoute(event.url)) {
+      // Solo ocultar navegación para rutas de auth cuando no estamos autenticados
+      if (this.isAuthRoute(event.url) && !this.authService.isAuthenticated()) {
         this.showNavigation = false;
       }
     });
@@ -62,8 +67,12 @@ export class AppComponent implements OnInit {
   }
 
   private updateNavigationVisibility(url: string): void {
-    // Usar la nueva lógica que considera tanto URL como autenticación
-    this.showNavigation = this.shouldShowNavigation(url);
+    // Si el usuario está autenticado, siempre mostrar navegación excepto en rutas de auth
+    if (this.authService.isAuthenticated() && !this.isAuthRoute(url)) {
+      this.showNavigation = true;
+    } else {
+      this.showNavigation = this.shouldShowNavigation(url);
+    }
   }
 
   private isAuthRoute(url: string): boolean {
@@ -71,18 +80,32 @@ export class AppComponent implements OnInit {
       url.includes('/login') ||
       url.includes('/register') ||
       url.includes('/email-verification') ||
+      url.includes('/forgot-password') ||
+      url.includes('/reset-password') ||
       url === '/' ||
       url === ''
     );
   }
 
   private shouldShowNavigation(url: string): boolean {
-    // Si es una ruta de auth, nunca mostrar navegación
+    // Si es una ruta de auth específica, nunca mostrar navegación
     if (this.isAuthRoute(url)) {
       return false;
     }
 
     // Si no es ruta de auth, solo mostrar si el usuario está autenticado
-    return this.authService.isAuthenticated();
+    const isAuthenticated = this.authService.isAuthenticated();
+
+    // Si está autenticado y no es ruta de auth, mostrar navegación
+    if (isAuthenticated) {
+      return true;
+    }
+
+    // Si no está autenticado y está en la raíz, redirigir pero no mostrar navegación todavía
+    if (url === '/' || url === '') {
+      return false;
+    }
+
+    return false;
   }
 }

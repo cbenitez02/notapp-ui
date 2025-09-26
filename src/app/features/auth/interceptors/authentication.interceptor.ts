@@ -9,7 +9,7 @@ export const authenticationInterceptor: HttpInterceptorFn = (req: HttpRequest<un
   const authService = inject(AuthenticationService);
   const router = inject(Router);
 
-  // Rutas que no necesitan autenticación
+  // Rutas que no necesitan autenticación (usando patrones más específicos)
   const excludedUrls = ['/login', '/register', '/refresh'];
 
   // Verifica si la URL de la solicitud está en las rutas excluidas
@@ -33,10 +33,16 @@ export const authenticationInterceptor: HttpInterceptorFn = (req: HttpRequest<un
       Authorization: `Bearer ${token}`,
     },
   });
+
   return next(clonedRequest).pipe(
     catchError((error: HttpErrorResponse) => {
       // Si el error es 401 (Unauthorized)
       if (error.status === 401) {
+        // TEMPORAL: No manejar 401s para Google Calendar durante desarrollo
+        if (req.url.includes('google-calendar')) {
+          return throwError(() => error);
+        }
+
         return handle401Error(clonedRequest, next, authService, router);
       }
 

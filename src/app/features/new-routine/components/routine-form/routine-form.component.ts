@@ -60,6 +60,8 @@ export class RoutineFormComponent implements OnDestroy {
   constructor() {
     // Inicializar con el primer icono seleccionado
     this.selectedIconOption = this.iconOptions[0];
+    // Inicializar el icono en el servicio de estado
+    this.routineStateService.updateRoutineIcon(this.iconOptions[0].id);
 
     // Escuchar cambios en el formulario y actualizar el servicio
     this.routineForm
@@ -75,7 +77,7 @@ export class RoutineFormComponent implements OnDestroy {
       .get('routineIcon')
       ?.valueChanges.pipe(takeUntil(this.destroy$))
       .subscribe((value: number) => {
-        // Aquí puedes agregar lógica para manejar el cambio de icono si es necesario
+        this.routineStateService.updateRoutineIcon(value);
         console.log('Icon selected:', value);
       });
 

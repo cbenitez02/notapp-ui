@@ -1,5 +1,6 @@
 export interface NewRoutineBody {
   title: string;
+  icon: number;
   repeatDaysJson: number[];
   createTasks: NewRoutineTask[];
 }
@@ -21,6 +22,7 @@ export interface NewRoutineResponseData {
   id: string;
   userId: string;
   title: string;
+  icon: number;
   defaultTimeLocal?: string;
   repeatDaysJson: number[];
   active: boolean;

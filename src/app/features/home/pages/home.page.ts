@@ -4,6 +4,7 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { AlarmSettingsComponent } from '../../../core/components/alarm-settings/alarm-settings.component';
 import { DayHourComponent } from '../../../core/components/day-hour/day-hour.component';
+import { GoogleCalendarButtonComponent } from '../../../core/components/google-calendar-button/google-calendar-button.component';
 import { Routes } from '../../../core/constants/routes.constant';
 import { DailyTaskResponseResponse, RoutinesStatsResponse } from '../../../core/interfaces/routine.interface';
 import { AlarmService } from '../../../core/services/alarm.service';
@@ -26,6 +27,7 @@ import { WellcomeMessageComponent } from '../components/wellcome-message/wellcom
     ActionButtonsComponent,
     NoDataResultsComponent,
     AlarmSettingsComponent,
+    GoogleCalendarButtonComponent,
   ],
 })
 export class HomePage implements OnDestroy {

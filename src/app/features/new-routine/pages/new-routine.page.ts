@@ -7,6 +7,7 @@ import {
   SharedTaskFormComponent,
   TASK_STATE_SERVICE,
 } from '../../../core/components/shared-task-form/shared-task-form.component';
+import { Routes } from '../../../core/constants/routes.constant';
 import { Task } from '../../../core/interfaces/task.interface';
 import { RoutineFormComponent } from '../components/routine-form/routine-form.component';
 import {
@@ -88,6 +89,7 @@ export class NewRoutinePage implements OnInit {
       // Mapear los datos al formato requerido por la API
       const newRoutineBody: NewRoutineBody = {
         title: routineData.routineName,
+        icon: routineData.routineIcon,
         repeatDaysJson: this.mapDaysToNumbers(routineData.selectedDays),
         createTasks: this.mapTasksToRoutineTasks(routineData.tasks),
       };
@@ -109,7 +111,7 @@ export class NewRoutinePage implements OnInit {
             this.routineStateService.resetState();
 
             // Navegar de vuelta al home o mostrar mensaje de éxito
-            this.router.navigate(['/'], {
+            this.router.navigate([Routes.ROUTINE_DETAIL], {
               queryParams: { created: 'true' },
             });
           },

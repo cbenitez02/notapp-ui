@@ -4,6 +4,7 @@ import { Task } from '../../../core/interfaces/task.interface';
 
 export interface RoutineState {
   routineName: string;
+  routineIcon: number;
   selectedDays: string[];
   tasks: Task[];
 }
@@ -14,11 +15,13 @@ export interface RoutineState {
 export class RoutineStateService implements TaskStateInterface {
   // Signals privados para el estado
   private readonly _routineName = signal<string>('');
+  private readonly _routineIcon = signal<number>(1);
   private readonly _selectedDays = signal<string[]>([]);
   private readonly _tasks = signal<Task[]>([]);
 
   // Signals públicos de solo lectura
   public readonly routineName = this._routineName.asReadonly();
+  public readonly routineIcon = this._routineIcon.asReadonly();
   public readonly selectedDays = this._selectedDays.asReadonly();
   public readonly tasks = this._tasks.asReadonly();
 
@@ -47,6 +50,10 @@ export class RoutineStateService implements TaskStateInterface {
     this._routineName.set(name);
   }
 
+  public updateRoutineIcon(iconId: number): void {
+    this._routineIcon.set(iconId);
+  }
+
   public updateSelectedDays(days: string[]): void {
     this._selectedDays.set(days);
   }
@@ -66,6 +73,7 @@ export class RoutineStateService implements TaskStateInterface {
   // Método para resetear todo el estado
   public resetState(): void {
     this._routineName.set('');
+    this._routineIcon.set(1);
     this._selectedDays.set([]);
     this._tasks.set([]);
   }
@@ -74,6 +82,7 @@ export class RoutineStateService implements TaskStateInterface {
   public getCompleteState(): RoutineState {
     return {
       routineName: this._routineName(),
+      routineIcon: this._routineIcon(),
       selectedDays: this._selectedDays(),
       tasks: this._tasks(),
     };
